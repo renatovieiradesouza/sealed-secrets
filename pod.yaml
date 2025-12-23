@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-secret-test
+spec:
+  containers:
+    - name: app
+      image: busybox
+      command: ["sh", "-c", "echo teste-secret=$teste-secret && sleep 3600"]
+      env:
+        - name: teste-secret
+          valueFrom:
+            secretKeyRef:
+              name: teste-secret
+              key: password
+
